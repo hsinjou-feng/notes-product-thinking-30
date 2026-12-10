@@ -502,6 +502,16 @@ body:lang(en) { font-family: -apple-system, "Helvetica Neue", "Segoe UI", Arial,
 .toc:lang(en) h1 { font-size: clamp(1.9rem, 4.6vw, 2.9rem); }
 figure.k:lang(en) { line-height: 1.5; }
 
+/* tablet */
+@media (min-width: 641px) and (max-width: 900px) {
+  .onion { grid-template-columns: 1fr; }
+  .onion .rings { height: 220px; }
+  .onion .wd { display: none; }
+  .onion .rw { height: auto; min-height: 52px; padding: .35rem 0; }
+  .pull { grid-template-columns: 1fr 260px 1fr; gap: 1rem; }
+  .k table:lang(en) th, .k table:lang(en) td { font-size: 13px; }
+}
+
 /* bottom sheet */
 .embed .bar, .embed .pager, .embed .no { display: none; }
 .embed .slide { padding-top: 1.2rem; min-height: min(100svh, 760px); }

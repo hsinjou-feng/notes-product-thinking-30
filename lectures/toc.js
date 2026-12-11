@@ -77,7 +77,7 @@ frame.addEventListener('load', () => {
 });
 
 viewer.addEventListener('click', e => {
-  if (e.target === viewer || e.target.closest('.out, .x')) go('close');
+  if (e.target === viewer || e.target.closest('.x')) go('close');
   else if (e.target.closest('.prev')) go('prev');
   else if (e.target.closest('.next')) go('next');
 });

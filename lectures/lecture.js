@@ -20,7 +20,25 @@ addEventListener('DOMContentLoaded', () => {
 
   // Keep the current lecture visible in the sidebar
   const now = $('.nav [aria-current]');
-  nav.scrollTop = Math.max(0, now.offsetTop - nav.clientHeight / 2);
+  const center = () => { nav.scrollTop = Math.max(0, now.offsetTop - nav.clientHeight / 2); };
+
+  // Collapse the sidebar on wide screens and remember the choice
+  const fold = $('.fold');
+  const label = root.lang.startsWith('en') ? ['Hide contents', 'Show contents'] : ['收合目錄', '展開目錄'];
+  const setFold = off => {
+    root.classList.toggle('nav-off', off);
+    fold.setAttribute('aria-expanded', !off);
+    fold.title = label[+off];
+    fold.setAttribute('aria-label', fold.title);
+    center();
+  };
+  fold.addEventListener('click', () => {
+    const off = !root.classList.contains('nav-off');
+    setFold(off);
+    spy();
+    try { off ? localStorage.setItem('nav', 'off') : localStorage.removeItem('nav'); } catch {}
+  });
+  setFold(root.classList.contains('nav-off'));
 
   // Mark the section being read
   const marks = [...document.querySelectorAll('.here a')].map(a => [a, document.getElementById(a.hash.slice(1))]);

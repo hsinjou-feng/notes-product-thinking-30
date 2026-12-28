@@ -4,6 +4,9 @@
   try { lang = localStorage.getItem('lang'); } catch {}
   if (root.dataset.en && lang === 'en') location.replace(root.dataset.en + location.hash);
 
+  // Set before first paint so a collapsed sidebar doesn't flash open
+  try { root.classList.toggle('nav-off', localStorage.getItem('nav') === 'off'); } catch {}
+
   const device = matchMedia('(prefers-color-scheme: dark)');
   const valid = t => t === 'light' || t === 'dark';
   const system = () => device.matches ? 'dark' : 'light';

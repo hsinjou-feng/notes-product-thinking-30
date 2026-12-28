@@ -30,14 +30,7 @@
     // Choosing the device's own mode goes back to following the device
     chosen = t === system() ? null : t;
     try { chosen ? localStorage.setItem('theme', chosen) : localStorage.removeItem('theme'); } catch {}
-    for (const f of document.querySelectorAll('iframe')) f.contentWindow.postMessage({ theme: t, chosen }, '*');
   });
 
   for (const type of ['contextmenu', 'copy', 'cut', 'dragstart']) addEventListener(type, e => e.preventDefault());
-
-  addEventListener('message', e => {
-    if (parent === window || e.source !== parent || !valid(e.data?.theme)) return;
-    set(e.data.theme);
-    if ('chosen' in e.data) chosen = e.data.chosen;
-  });
 })();

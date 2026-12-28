@@ -306,17 +306,23 @@ svg .sf { fill: var(--soft); }
 .pager [rel="next"] svg { margin: 0 -5px .5rem auto; }
 .pager + footer { margin-top: 4rem; }
 
-.toc { max-width: 1000px; margin: 0 auto; padding: 8rem 2rem 2rem; }
-.toc h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin: 0 0 .8rem; }
-.toc .intro { font-size: 15px; color: var(--soft); margin: 0 0 7rem; }
-.toc section { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; padding: 3rem 0; border-top: 1px solid var(--line); }
-.toc h2 { font-size: 1.3rem; font-weight: 500; line-height: 1.5; margin: 0; }
-.toc header p { font-size: 15px; line-height: 1.75; color: var(--soft); margin: .4rem 0 0; }
-.toc ol { list-style: none; margin: 0; padding: 0; }
-.toc li a { display: flex; gap: .6rem; padding: .45rem 0; text-decoration: none; line-height: 1.6; }
-.toc li a:hover { color: var(--accent); }
-.toc li span { flex: none; width: 3.6em; white-space: nowrap; color: var(--soft); font-variant-numeric: tabular-nums; }
-.wide-foot { max-width: 1000px; margin-top: 3rem; }
+.toc { max-width: 1240px; margin: 0 auto; padding: 7rem 2.5rem 2rem; }
+.toc h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.25; margin: 0 0 1rem; }
+.toc .intro { font-size: 15px; color: var(--soft); margin: 0 0 6rem; }
+.toc section { display: grid; grid-template-columns: 1fr 3fr; gap: 2rem; padding: 1.5rem 0 4rem; border-top: 1px solid var(--accent); }
+.toc header { position: sticky; top: 1.5rem; align-self: start; }
+.toc h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.4; margin: 0; color: var(--accent); }
+.toc header p { max-width: 16em; text-wrap: balance; font-size: 15px; line-height: 1.7; color: var(--soft); margin: .5rem 0 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 2rem; }
+.toc li { display: grid; }
+.toc li:nth-child(n + 4) { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.toc li a { padding: .2rem 0 2.6rem; font-size: 17px; line-height: 1.6; text-decoration: none; text-wrap: pretty; }
+.toc li a:hover { color: var(--accent); text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; }
+.toc li svg { width: 120px; height: 72px; margin-bottom: 1.3rem; }
+.toc li svg * { transition: stroke .2s; }
+.toc li a:hover svg .s { stroke: var(--accent); }
+.toc li span { display: block; width: fit-content; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.wide-foot { max-width: 1240px; padding-left: 2.5rem; padding-right: 2.5rem; margin-top: 3rem; }
 
 @media (max-width: 640px) {
   svg .n { font-size: 20px; }
@@ -458,10 +464,6 @@ svg .sf { fill: var(--soft); }
   .vers:lang(en) > div { grid-template-columns: 2.2rem 7.4em 1fr; }
   .mini:lang(en) th { white-space: nowrap; }
   .duel:lang(en) section:first-of-type { white-space: normal; display: block; }
-  .toc { padding: 4rem 1.5rem 1rem; }
-  .toc h1 { font-size: 1.8rem; }
-  .toc .intro { margin-bottom: 3.5rem; }
-  .toc section { grid-template-columns: 1fr; gap: 1.2rem; padding: 2.2rem 0; }
 }
 
 /* gray scale */
@@ -488,7 +490,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 :lang(en) .theme::after { content: "Dark"; }
 [data-theme="dark"]:lang(en) .theme::after { content: "Light"; }
 .toc { position: relative; }
-.set { position: absolute; top: 1.6rem; right: 1.4rem; display: flex; gap: .4rem; }
+.set { position: absolute; top: 1.4rem; right: 1.9rem; display: flex; gap: .4rem; }
 
 /* English */
 body:lang(en) { font-family: -apple-system, "Helvetica Neue", "Segoe UI", Arial, sans-serif; line-height: 1.75; }
@@ -594,3 +596,22 @@ figure.k:lang(en) { line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { html:has(.doc) { scroll-behavior: smooth; } }
+
+/* index */
+@media (max-width: 960px) {
+  .toc section { grid-template-columns: 1fr; gap: 2rem; }
+  .toc header { position: static; }
+  .toc header p { max-width: none; }
+}
+@media (max-width: 640px) {
+  .toc { padding: 5rem 1.5rem 1rem; }
+  .toc h1 { font-size: 2.1rem; }
+  .toc .intro { margin-bottom: 3.5rem; }
+  .toc section { padding: 1.2rem 0 2.2rem; }
+  .toc ol { grid-template-columns: 1fr 1fr; gap: 0 1.4rem; }
+  .toc li:nth-child(n + 3) { border-top: 1px solid var(--line); padding-top: 1.3rem; }
+  .toc li a { padding-bottom: 1.8rem; font-size: 16px; line-height: 1.55; }
+  .toc li svg { width: 100px; height: 60px; margin-bottom: 1rem; }
+  .set { right: .9rem; }
+  .wide-foot { padding-left: 1.5rem; padding-right: 1.5rem; }
+}

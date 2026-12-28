@@ -253,6 +253,8 @@ svg .sf { fill: var(--soft); }
 .onion .grp > .lab { border-left: 2px solid var(--ink); padding-left: 1.2rem; margin: .8rem 0; }
 .onion .rw { height: 64px; align-items: center; padding: 0; }
 .onion .lv .hd { margin: 0 7rem 0 0; padding-bottom: .3rem; }
+.onion .sum { display: grid; grid-template-columns: 8.2rem 1fr 1fr; gap: 1rem; margin: .9rem 7rem 0 0; }
+.onion .sum p { margin: 0; padding-top: .9rem; border-top: 1px solid var(--accent); font-size: 16px; line-height: 1.7; text-wrap: pretty; }
 .trio { flex-wrap: nowrap; gap: 2.5rem; }
 .trio p { flex: 1; }
 .trio b { display: block; }
@@ -418,13 +420,15 @@ svg .sf { fill: var(--soft); }
   .pull > section:last-child { text-align: right; }
   .pull p { font-size: 13px; }
   .onion { grid-template-columns: 1fr; gap: .6rem; }
-  .onion .rings { height: 15vh; }
+  .onion .rings { height: auto; margin-bottom: .8rem; }
   .onion .grp { grid-template-columns: 1fr; }
   .onion .grp > .lab { order: -1; border: 0; padding: 0; margin: .3rem 0 0; }
   .onion .grp > div:first-child { border-left: 2px solid var(--ink); padding-left: 1rem; }
   .onion .deep > div:first-child { border-color: var(--accent) !important; }
   .onion .rw { height: auto; padding: .28rem 0; font-size: 13px; }
   .onion .lv .hd { margin: 0 0 0 1rem; }
+  .onion .sum { grid-template-columns: 5.6rem 1fr 1fr; gap: .6rem; margin: .6rem 0 0 1rem; }
+  .onion .sum p { padding-top: .6rem; font-size: 13px; line-height: 1.6; }
   .trio b { display: inline; }
   .pipe { grid-template-columns: repeat(4, 1fr); gap: .6rem .4rem; }
   .pipe .ends:last-child { grid-column: span 2; }
@@ -498,8 +502,7 @@ figure.k:lang(en) { line-height: 1.5; }
 /* tablet */
 @media (min-width: 641px) {
   .onion { grid-template-columns: 1fr; }
-  .onion .rings { height: 220px; }
-  .onion .wd { display: none; }
+  .onion .rings { height: 300px; margin-bottom: 1.6rem; }
   .onion .rw { height: auto; min-height: 52px; padding: .35rem 0; }
   .pull { grid-template-columns: 1fr 260px 1fr; gap: 1rem; }
   .k table:lang(en) th, .k table:lang(en) td { font-size: 13px; }

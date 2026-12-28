@@ -534,6 +534,7 @@ figure.k:lang(en) { line-height: 1.5; }
 .doc .text, .doc .pager, .doc footer { max-width: none; padding-left: 2.5rem; padding-right: 2.5rem; }
 .doc .text { margin-top: 7.5rem; }
 .doc .text > h2:first-child { margin-top: 0; }
+.doc .text b { font-weight: 600; color: var(--accent); }
 .doc .text h2 { scroll-margin-top: calc(var(--top) + 1.5rem); }
 .doc .text .genai h2 { scroll-margin-top: calc(var(--top) + 5rem); }
 

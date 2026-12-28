@@ -508,10 +508,13 @@ figure.k:lang(en) { line-height: 1.5; }
 .genai .ph { display: inline-block; }
 .genai .tag { margin: 0 0 .5rem; font-size: 14px; color: var(--soft); }
 .genai dl { margin: 1.8rem 0 0; }
-.genai dl > div { display: grid; grid-template-columns: 4.5em 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.genai dl > div { display: grid; grid-template-columns: 5.2em 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .genai dl > div:last-child { padding-bottom: 0; }
 .genai dt { color: var(--accent); font-weight: 500; }
 .genai dd { margin: 0; }
+.genai .src { margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; text-align: left; color: var(--soft); }
+.genai .src a { color: inherit; text-decoration: underline; text-decoration-color: var(--mid); text-underline-offset: .25em; }
+.genai .src a:hover { color: var(--accent); }
 .genai + .ask { margin-top: 4.5rem; }
 @media (max-width: 640px) {
   .genai { margin-left: -.5rem; margin-right: -.5rem; padding: 1.6rem 1.3rem 1.7rem; }

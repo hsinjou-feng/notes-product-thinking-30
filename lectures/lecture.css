@@ -304,7 +304,6 @@ svg .sf { fill: var(--soft); }
 .pager a:last-child { text-align: right; }
 .pager svg { width: 20px; margin: 0 0 .5rem -5px; fill: none; stroke: var(--soft); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pager [rel="next"] svg { margin: 0 -5px .5rem auto; }
-.pager + footer { margin-top: 4rem; }
 
 .toc { max-width: 1240px; margin: 0 auto; padding: 7rem 2.5rem 2rem; }
 .toc h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); line-height: 1.25; margin: 0 0 1rem; }
@@ -531,7 +530,7 @@ figure.k:lang(en) { line-height: 1.5; }
 .doc .slide { min-height: 0; max-width: none; padding: 3rem 2.5rem 0; }
 .doc .slide figure { margin: 1rem 0 0; }
 .doc h1 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
-.doc .text, .doc .pager, .doc footer { max-width: none; padding-left: 2.5rem; padding-right: 2.5rem; }
+.doc .text, .doc .pager { max-width: none; padding-left: 2.5rem; padding-right: 2.5rem; }
 .doc .text { margin-top: 7.5rem; }
 .doc .text > h2:first-child { margin-top: 0; }
 .doc .text b { font-weight: 600; color: var(--accent); }
@@ -542,8 +541,11 @@ figure.k:lang(en) { line-height: 1.5; }
 .nav { grid-area: nav; display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: 1.1rem 1.2rem 0; border-right: 1px solid var(--line); }
 .nav > * { flex: none; }
 .nav a, .here a { text-decoration: none; }
-.foot { position: sticky; bottom: 0; display: flex; justify-content: space-between; margin: auto -1.2rem 0; padding: .6rem 1.2rem; background: var(--bg); border-top: 1px solid var(--line); }
-.nav details:last-of-type { margin-bottom: 1.5rem; }
+.foot { position: sticky; bottom: 0; display: flex; justify-content: space-between; margin: 0 -1.2rem; padding: .6rem 1.2rem; background: var(--bg); border-top: 1px solid var(--line); }
+.credit { margin: auto 0 0; padding: 2rem .6rem 1.2rem; font-size: 12px; line-height: 1.8; color: var(--soft); }
+.nav .credit a { text-decoration: underline; text-decoration-color: var(--line); }
+.nav .credit a:hover { color: var(--accent); }
+.col { padding-bottom: 6rem; }
 .brand { display: block; padding: .1rem .6rem; margin-bottom: 1.2rem; font-size: 16px; font-weight: 500; color: var(--accent); }
 .nav summary { display: flex; padding: .6rem; font-weight: 500; color: var(--accent); cursor: pointer; list-style: none; }
 .nav summary::-webkit-details-marker { display: none; }
@@ -593,7 +595,7 @@ figure.k:lang(en) { line-height: 1.5; }
   .doc .bar, .here { padding-left: 1.5rem; padding-right: 1.5rem; }
   .doc .slide { padding: 1.6rem 1.5rem 0; }
   .doc .text { margin-top: 5rem; }
-  .doc .text, .doc .pager, .doc footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .doc .text, .doc .pager { padding-left: 1.5rem; padding-right: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { html:has(.doc) { scroll-behavior: smooth; } }

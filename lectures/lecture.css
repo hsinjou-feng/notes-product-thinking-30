@@ -507,7 +507,7 @@ figure.k:lang(en) { line-height: 1.5; }
 }
 
 /* GenAI 時代 */
-.genai { margin-top: 5.5rem; padding: 2.2rem 2.4rem 2.4rem; background: var(--wash); }
+.genai { border-radius: 16px; margin-top: 5.5rem; padding: 2.2rem 2.4rem 2.4rem; background: var(--wash); }
 .genai h2 { margin: 0 0 .9rem; text-wrap: balance; }
 .genai .tag { margin: 0 0 .5rem; font-size: 14px; color: var(--soft); }
 .genai dl { margin: 1.8rem 0 0; }

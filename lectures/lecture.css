@@ -532,7 +532,7 @@ figure.k:lang(en) { line-height: 1.5; }
 .doc .slide { min-height: 0; max-width: none; padding: 1.5rem 2.5rem 2.5rem; }
 .doc .slide figure { margin: 1rem 0 0; }
 .doc h1 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
-.doc .text, .doc .pager, .doc footer { max-width: 43rem; margin-left: 0; padding-left: 2.5rem; padding-right: 2.5rem; }
+.doc .text, .doc .pager, .doc footer { max-width: none; padding-left: 2.5rem; padding-right: 2.5rem; }
 .doc .text { margin-top: 1rem; }
 .doc .text > h2:first-child { margin-top: 0; }
 .doc .text h2 { scroll-margin-top: calc(var(--top) + 1.5rem); }

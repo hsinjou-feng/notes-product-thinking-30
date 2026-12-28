@@ -42,12 +42,15 @@ addEventListener('DOMContentLoaded', () => {
 
   // Mark the section being read
   const marks = [...document.querySelectorAll('.here a')].map(a => [a, document.getElementById(a.hash.slice(1))]);
+  let picked = null; // the outline link just clicked, until the reader scrolls on
   const spy = () => {
     let at = marks[0][0];
     for (const [a, h] of marks) if (h.getBoundingClientRect().top < 200) at = a;
-    if (scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 4) at = marks.at(-1)[0];
+    if (scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 4) at = picked || marks.at(-1)[0];
     for (const [a] of marks) a.classList.toggle('on', a === at);
   };
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(type, () => { if (picked) { picked = null; spy(); } }, { passive: true });
+  here.addEventListener('click', e => { picked = e.target.closest('a'); spy(); });
   addEventListener('scroll', spy, { passive: true });
   addEventListener('resize', spy);
   spy();
